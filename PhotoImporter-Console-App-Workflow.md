@@ -36,7 +36,8 @@ flowchart LR
         is present"}
     programhelp["Write program help
         text to console"]
-    writenoconfig["Write error to console"]
+    writenoconfig["Write error
+        to console"]
     readconfig[Read config]
     configvalid{"Config file
         is valid"}
@@ -56,4 +57,35 @@ flowchart LR
     configpresent -->|no| writenoconfig
     writenoconfig --> endjob
     programhelp --> endjob 
+```
+
+```mermaid 
+flowchart LR
+    startjob(("Run Photo
+        Importer Job"))
+    direxists{"Drop
+        Directory
+        Exists"}
+    nodirmsg["Write error to console"]
+    pullanotherjob[("Check if another
+        job is running
+        on this DB")]
+    anotherjobrun{"Another
+        job is
+        running?"}
+    claimexclusive[("Claim exclusitivity
+        on this DB")]
+    findfiles(("Find and
+        process files"))
+    releaseexclusive[("Release exclusitivity
+        on this DB")]
+
+    startjob --> direxists
+    direxists -->|yes| pullanotherjob
+    pullanotherjob --> anotherjobrun
+    anotherjobrun -->|yes| nodirmsg
+    direxists -->|no| nodirmsg
+    anotherjobrun -->|no| claimexclusive
+    claimexclusive --> findfiles
+    findfiles --> releaseexclusive
 ```
