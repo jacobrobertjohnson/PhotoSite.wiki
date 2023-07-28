@@ -70,22 +70,31 @@ flowchart LR
     pullanotherjob[("Check if another
         job is running
         on this DB")]
-    anotherjobrun{"Another
-        job is
-        running?"}
+    anotherjobrun{"No other job
+        is running"}
     claimexclusive[("Claim exclusitivity
         on this DB")]
-    findfiles(("Find and
-        process files"))
+    findfiles["Find all files in
+        the Drop Directory"]
+    islastfile{"Any files
+        left?"}
+    processfile(("Process
+        File"))
     releaseexclusive[("Release exclusitivity
         on this DB")]
+    endjob(("Return"))
 
     startjob --> direxists
     direxists -->|yes| pullanotherjob
     pullanotherjob --> anotherjobrun
-    anotherjobrun -->|yes| nodirmsg
+    anotherjobrun -->|no| nodirmsg
     direxists -->|no| nodirmsg
-    anotherjobrun -->|no| claimexclusive
+    anotherjobrun -->|yes| claimexclusive
     claimexclusive --> findfiles
-    findfiles --> releaseexclusive
+    findfiles --> islastfile
+    islastfile -->|no| releaseexclusive
+    islastfile -->|yes| processfile
+    processfile --> islastfile
+    releaseexclusive --> endjob
+    nodirmsg --> endjob
 ```
