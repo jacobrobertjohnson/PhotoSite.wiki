@@ -32,10 +32,10 @@ flowchart LR
     subgraph Per-Family Importer & Storage Structure
         cron_fam1 --> conf_fam1
         conf_fam1 --> drop_fam1
-        drop_fam1 --> impo_fam1
-        impo_fam1 --> stor_fam1
-        impo_fam1 --> thum_fam1
-        impo_fam1 --> sqli_fam1
+        drop_fam1 <--> impo_fam1
+        impo_fam1 <--> stor_fam1
+        impo_fam1 <--> thum_fam1
+        impo_fam1 <--> sqli_fam1
     end
     stor_fam1 --> photosite
     thum_fam1 <--> photosite
