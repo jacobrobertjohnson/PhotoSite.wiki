@@ -18,35 +18,42 @@ flowchart LR
     stor_fam3["Family3 Storage Directory"]
     sqli_fam3[("Family3 Sqlite DB")]
 
-    classDef folder fill:#ffbc42,color:black,stroke:black;
+    classDef folder fill:#f4f482,color:black,stroke:black;
     class drop_fam1,stor_fam1,drop_fam2,stor_fam2,drop_fam3,stor_fam3 folder;
 
-    classDef job fill:#db1159,color:white,stroke:black;
+    classDef job fill:#5da271,color:white,stroke:black;
     class impo_fam1,impo_fam2,impo_fam3 job;
 
-    classDef db fill:#218380,color:white,stroke:black;
+    classDef db fill:#454955,color:white,stroke:black;
     class sqli_fam1,sqli_fam2,sqli_fam3,usersdata db;
 
-    classDef web fill:#052f5f,color:white,stroke:black;
+    classDef web fill:#c84630,color:white,stroke:black;
     class photosite web;
 
-    usersdata <--> photosite
-
-    drop_fam1 --> impo_fam1
-    impo_fam1 --> stor_fam1
-    impo_fam1 --> sqli_fam1
+    subgraph Family 1
+        drop_fam1 --> impo_fam1
+        impo_fam1 --> stor_fam1
+        impo_fam1 --> sqli_fam1
+    end
     stor_fam1 --> photosite
     sqli_fam1 --> photosite
 
-    drop_fam2 --> impo_fam2
-    impo_fam2 --> stor_fam2
-    impo_fam2 --> sqli_fam2
+    subgraph Family 2
+        drop_fam2 --> impo_fam2
+        impo_fam2 --> stor_fam2
+        impo_fam2 --> sqli_fam2
+    end
     stor_fam2 --> photosite
     sqli_fam2 --> photosite
 
-    drop_fam3 --> impo_fam3
-    impo_fam3 --> stor_fam3
-    impo_fam3 --> sqli_fam3
+    subgraph Family 3
+        drop_fam3 --> impo_fam3
+        impo_fam3 --> stor_fam3
+        impo_fam3 --> sqli_fam3
+    end
+
     stor_fam3 --> photosite
     sqli_fam3 --> photosite
+
+    usersdata <--> photosite
 ```
