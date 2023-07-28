@@ -3,13 +3,13 @@ flowchart LR
     photosite(("Photo Website"))
     usersdata[("User Entitlement DB")]
 
-    cron_fam1["Family1 Cron Schedule"]
-    conf_fam1["Family1 Config File"]
-    drop_fam1["Family1 Drop Directory"]
-    impo_fam1[["Family1 Importer Job"]]
-    stor_fam1["Family1 Storage Directory"]
-    thum_fam1["Family1 Thumbnail Directory"]
-    sqli_fam1[("Family1 Sqlite DB")]
+    cron_fam1["Cron Schedule"]
+    conf_fam1["Config File"]
+    drop_fam1["Drop Directory"]
+    impo_fam1["Importer Job"]
+    stor_fam1["Storage Directory"]
+    thum_fam1["Thumbnail Directory"]
+    sqli_fam1[("Sqlite DB")]
 
     classDef cron fill:#052f5f,color:white,stroke:black;
     class cron_fam1 cron;
