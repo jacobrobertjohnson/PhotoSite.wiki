@@ -1,6 +1,6 @@
 ```mermaid 
 flowchart LR
-    start(("cron scheduled 
+    cronstart(("cron scheduled 
         time reached"))
     validateconfig(("Check config
         validity"))
@@ -13,20 +13,20 @@ flowchart LR
         Job"))
     exifjob(("Fill in
         Exif Data"))
-    endjob((Close App))
+    cronend((Close App))
 
-    start --> validateconfig
+    cronstart --> validateconfig
     validateconfig --> configvalid
     configvalid --> |yes|photojob
     photojob --> thumbjob
     thumbjob --> exifjob
-    exifjob --> endjob
-    configvalid --> |no|endjob
+    exifjob --> cronend
+    configvalid --> |no|cronend
 ```
 
 ```mermaid 
 flowchart LR
-    start(("Check config
+    configstart(("Check config
         validity"))
     consoleapp["Console app launched
         with path to config JSON"]
@@ -39,29 +39,28 @@ flowchart LR
     writenoconfig["Write error
         to console"]
     readconfig[Read config]
-    configvalid{"Config file
+    configfilevalid{"Config file
         is valid"}
     continue(("Continue
         process"))
-    endjob((Close App))
+    configend((Close App))
 
-
-    start --> consoleapp
+    configstart --> consoleapp
     consoleapp --> configprovided  
     configprovided -->|yes| configpresent  
     configprovided -->|no| programhelp 
     configpresent -->|yes| readconfig
-    readconfig --> configvalid
-    configvalid --> |yes| continue
-    configvalid --> |no| writenoconfig
+    readconfig --> configfilevalid
+    configfilevalid --> |yes| continue
+    configfilevalid --> |no| writenoconfig
     configpresent -->|no| writenoconfig
-    writenoconfig --> endjob
-    programhelp --> endjob 
+    writenoconfig --> configend
+    programhelp --> configend 
 ```
 
 ```mermaid 
 flowchart LR
-    startjob(("Run Photo
+    startimportjob(("Run Photo
         Importer Job"))
     direxists{"Drop
         Directory
@@ -82,19 +81,57 @@ flowchart LR
         File"))
     releaseexclusive[("Release exclusitivity
         on this DB")]
-    endjob(("Return"))
+    endimportjob(("Return"))
 
-    startjob --> direxists
+    startimportjob --> direxists
     direxists -->|yes| pullanotherjob
-    pullanotherjob --> anotherjobrun
     anotherjobrun -->|no| nodirmsg
+    pullanotherjob --> anotherjobrun
     direxists -->|no| nodirmsg
     anotherjobrun -->|yes| claimexclusive
     claimexclusive --> findfiles
     findfiles --> islastfile
-    islastfile -->|no| releaseexclusive
     islastfile -->|yes| processfile
+    islastfile -->|no| releaseexclusive
     processfile --> islastfile
-    releaseexclusive --> endjob
-    nodirmsg --> endjob
+    releaseexclusive --> endimportjob
+    nodirmsg --> endimportjob
+```
+
+```mermaid 
+flowchart LR
+    startprocessFile(("Process
+        File"))
+    readfilehash["Calculate
+        MD5 Hash"]
+    searchfilehash[("Look for existing 
+        file with same hash")]
+    hashmatch{"Matching
+        file found"}
+    filefound["Log existence
+        to console"]
+    stashfile[("Store file, hash, &
+        creation date in DB")]
+    copyfile["Copy file to
+        storage directory"]
+    verifyfile(("Verify file
+        was stored"))
+    verified{"Verification
+        passed"}
+    deleteoriginal["Delete file
+        from drop folder"]
+    endprocessfile(("Return"))
+
+    startprocessFile --> readfilehash
+    readfilehash --> searchfilehash
+    searchfilehash --> hashmatch
+    hashmatch -->|yes| filefound
+    filefound --> endprocessfile
+    hashmatch -->|no| stashfile
+    stashfile --> copyfile
+    copyfile --> verifyfile
+    verifyfile --> verified
+    verified -->|yes| deleteoriginal
+    deleteoriginal --> endprocessfile
+    verified -->|no| endprocessfile
 ```
